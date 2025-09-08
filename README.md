@@ -13,7 +13,6 @@ A robust and scalable multi-tenant blog engine built with Node.js, Express, and 
 -   **Dynamic Subdomain Routing**: Each tenant gets their own unique subdomain (e.g., `acme.blog.com`, `stark-industries.blog.com`). The application automatically identifies the tenant from the URL.
 -   **Complete Data Isolation**: Posts, users, and settings for one tenant are completely separate and inaccessible to others, ensuring security and privacy.
 -   **Multi-User Authentication**: Each tenant manages its own set of users. Secure registration and login are handled per-tenant using Passport.js.
--   **Full Blog Functionality**: Standard CRUD (Create, Read, Update, Delete) operations for blog posts.
 -   **Modern & Responsive UI**: A sleek, dark-themed, and responsive user interface built with Bootstrap 5 and custom styling for a premium user experience on any device.
 -   **Centralized Management**: A single, unified codebase makes maintenance, updates, and deployment simple.
 
@@ -39,40 +38,6 @@ Follow these instructions to get a local copy up and running for development and
 -   **npm** (Node Package Manager)
 -   **MongoDB** (Make sure your MongoDB server is running)
 
-### Installation
-
-1.  **Clone the repository:**
-    ```sh
-    git clone [https://github.com/your-username/multi-tenant-blog.git](https://github.com/your-username/multi-tenant-blog.git)
-    cd multi-tenant-blog
-    ```
-
-2.  **Install dependencies:**
-    ```sh
-    npm install
-    ```
-
-3.  **Create an environment file:**
-    Create a `.env` file in the root of the project and add the following variables.
-
-    ```env
-    MONGO_URI=mongodb://localhost:27017/multitenant-blog
-    SESSION_SECRET=a_very_strong_and_secret_key
-    BASE_URL=localhost:3000
-    ```
-    > **Note**: `BASE_URL` is used for subdomain routing. For local testing, you'll need to edit your hosts file (`/etc/hosts` on Mac/Linux or `C:\Windows\System32\drivers\etc\hosts` on Windows) to point your test subdomains to your local machine.
-    >
-    > For example:
-    > `127.0.0.1 tenant1.localhost`
-    > `127.0.0.1 tenant2.localhost`
-
-4.  **Run the application:**
-    ```sh
-    npm start
-    ```
-    The application will be running on `http://localhost:3000`. You can then access your tenants at `http://tenant1.localhost:3000`, etc.
-
----
 
 ## 🏗️ How Multi-Tenancy Works
 
@@ -84,17 +49,3 @@ The core of the multi-tenancy logic is a custom middleware that runs on every re
 4.  **Data Isolation**: All subsequent database queries in the controllers are scoped using the `tenantId` from `req.tenant`. This ensures that `Post.find()` on `acme.blog.com` will only ever return posts belonging to the "Acme" tenant.
 
 ---
-
-## 🖼️ Screenshots
-
-*(Placeholder for screenshots of your application)*
-
-| Login Page (Tenant A)                                   | Blog Homepage (Tenant B)                                    | Create Post Form                                  |
-| ------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------- |
-| ** | ** | ** |
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
