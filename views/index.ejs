@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= tenant.settings.title %> - Multi-Tenant Blog</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --background-start: #1a1a2e;
+            --background-end: #16213e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--background-start), var(--background-end));
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* --- NEW NAVBAR STYLES --- */
+        .navbar-container {
+            position: sticky;
+            top: 1rem; /* Creates the space from the top */
+            z-index: 1020;
+            padding: 0 1rem;
+        }
+
+        .navbar {
+            width: auto; /* Allow the navbar to size to its content */
+            margin: 0 auto; /* Center the navbar */
+            border-radius: 50px; /* The "pill" shape */
+            background: rgba(30, 35, 59, 0.7); /* Slightly more transparent glass */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            color: var(--text-primary) !important;
+            padding: 0.25rem 0.5rem;
+            transition: color 0.3s ease;
+        }
+        .navbar-brand:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            border-radius: 20px; /* Rounded highlight on hover */
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary) !important;
+            background-color: rgba(255, 255, 255, 0.1); /* Subtle background on hover */
+        }
+
+        /* --- END NEW NAVBAR STYLES --- */
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 6rem; /* Increased padding to account for floating navbar */
+            padding-bottom: 4rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title span {
+            color: var(--primary-color);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+        
+        /* Post Card Styling */
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .post-card:nth-child(2) { animation-delay: 0.1s; }
+        .post-card:nth-child(3) { animation-delay: 0.2s; }
+        
+        .post-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .post-title:hover {
+            color: var(--primary-color);
+        }
+
+        .post-content {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-top: 1rem;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--card-border);
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+        }
+        .empty-state-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.6;
+            margin-bottom: 1rem;
+        }
+        
+        /* General Button Style */
+        .btn-custom {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-custom:hover {
+            background-color: #0b5ed7;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 991.98px) {
+            /* On mobile, revert to a more standard top bar */
+            .navbar-container {
+                top: 0;
+                padding: 0;
+            }
+            .navbar {
+                width: 100%;
+                border-radius: 0;
+                box-shadow: none;
+                background: rgba(26, 26, 46, 0.8);
+            }
+            .navbar-collapse {
+                background: rgba(30, 35, 59, 0.9);
+                padding: 1rem;
+                margin-top: 0.75rem;
+                border-radius: 15px;
+                border: 1px solid var(--card-border);
+            }
+            .hero-section {
+                padding-top: 2rem;
+            }
+            .hero-title {
+                font-size: 2.25rem;
+            }
+            .post-card {
+                padding: 1.5rem;
+            }
+            .post-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar-container">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">
+                    <i class="fas fa-blog me-2"></i><%= currentTenant.toUpperCase() %>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link active" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                        <% if (isLoggedIn) { %>
+                            <a class="nav-link" href="/create"><i class="fas fa-plus me-1"></i>Write Post</a>
+                            <a class="nav-link" href="/auth/logout"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+                        <% } else { %>
+                            <a class="nav-link" href="/auth/login"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+                            <a class="nav-link" href="/auth/register"><i class="fas fa-user-plus me-1"></i>Register</a>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="hero-section">
+                    <h1 class="hero-title">Welcome to <span><%= tenant.settings.title %></span></h1>
+                    <p class="hero-subtitle">Exploring ideas, stories, and innovations from our community. Currently browsing as: <strong><%= currentTenant %></strong></p>
+                </div>
+
+                <% if (posts.length === 0) { %>
+                    <div class="post-card empty-state">
+                        <div class="empty-state-icon"><i class="fas fa-feather-alt"></i></div>
+                        <h2>No Posts Yet</h2>
+                        <p class="text-secondary">It's a bit quiet here. Why not be the first to share something amazing?</p>
+                        <a href="/create" class="btn-custom mt-3"><i class="fas fa-plus me-2"></i>Create the First Post</a>
+                    </div>
+                <% } else { %>
+                    <% posts.forEach(post => { %>
+                        <article class="post-card">
+                            <a href="/post/<%= post._id %>" class="post-title"><%= post.title %></a>
+                            <p class="post-content"><%= post.content.substring(0, 250) %>...</p>
+                            <div class="post-meta">
+                                <div class="author-avatar"><%= post.author.charAt(0).toUpperCase() %></div>
+                                <div>
+                                    <strong><%= post.author %></strong>
+                                    <span class="d-block text-secondary"><%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                                </div>
+                            </div>
+                        </article>
+                    <% }) %>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

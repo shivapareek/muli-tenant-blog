@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - <%= currentTenant %></title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd; /* Bootstrap Primary Blue */
+            --background-start: #1a1a2e;
+            --background-end: #16213e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-color: #e0e0e0;
+            --input-bg: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--background-start), var(--background-end));
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .login-card .logo {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .login-card h2 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-card h2 span {
+            color: var(--primary-color);
+        }
+
+        .login-card p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .input-group-custom {
+            position: relative;
+        }
+
+        .input-group-custom .form-control {
+            background-color: var(--input-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-color);
+            border-radius: 8px;
+            padding-left: 2.5rem; /* Space for the icon */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .input-group-custom .form-control:focus {
+            background-color: var(--input-bg);
+            color: #fff;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+        .input-group-custom .form-control::placeholder {
+            color: #888;
+        }
+        
+        .input-group-custom .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            pointer-events: none; /* Make icon non-clickable */
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 0.75rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-2px);
+        }
+        
+        .register-link {
+            font-size: 0.9rem;
+        }
+        
+        .register-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="login-card text-center">
+        <div class="logo">
+            <i class="fas fa-cubes"></i> 
+        </div>
+        <h2>Login to <span><%= currentTenant %></span></h2>
+        <p class="mb-4">Welcome back! Please enter your details.</p>
+        
+        <form method="POST">
+            <div class="input-group-custom mb-3">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" class="form-control" name="email" placeholder="Email" required>
+            </div>
+            
+            <div class="input-group-custom mb-4">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" class="form-control" name="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        
+        <p class="mt-4 register-link">Don't have an account? <a href="/auth/register">Register Now</a></p>
+    </div>
+</body>
+</html>
